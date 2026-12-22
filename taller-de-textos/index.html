@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taller de Textos · Tinta blanca</title>
+<style>
+:root{--bg:#0a1520;--panel:#102332;--panel2:#172e3e;--line:#315064;--ink:#edf4f6;--muted:#b4c5cf;--amber:#f2b441;--sea:#52c7cc;--coral:#ff7a66;--violet:#b39cff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui, sans-serif}a{color:var(--sea);text-decoration:underline;text-underline-offset:2px}a:hover{color:#a7f3f0}button,input,textarea,select{font:inherit}button{cursor:pointer;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem;min-height:42px}button:hover,button:focus-visible{border-color:var(--amber);outline:2px solid transparent}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}header{height:58px;padding:8px 18px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}header strong{font-size:20px;margin-right:auto}header button{min-height:38px}.welcome{max-width:1050px;margin:3vh auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.welcome textarea{height:310px;width:100%;padding:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:16px/1.6 Georgia,serif}.welcome p{font-size:20px}.app{display:none}.progress{padding:6px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;min-height:48px}.progress strong{font-size:17px}.layout{height:calc(100dvh - 194px);min-height:0;padding:10px 12px;display:grid;grid-template-columns:minmax(245px,.85fr) minmax(360px,1.35fr) minmax(265px,.9fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:0;overflow:auto;padding:14px}.panel h2{margin:0 0 10px;font-size:21px}.panel p{margin:.45em 0}.muted{color:var(--muted)}.chip{display:inline-block;background:#293b47;color:var(--amber);border-radius:5px;padding:1px 5px}.term{border-bottom:1px dotted var(--sea);cursor:help}.scene{display:flex;flex-direction:column}.sceneTitle{display:flex;justify-content:space-between;align-items:center;gap:8px}.plane{flex:1;min-height:140px;overflow:auto;padding:14px;background:#0b1a25;border-radius:10px;margin:8px 0}.tiles{display:flex;align-content:flex-start;flex-wrap:wrap;gap:4px}.tile{min-width:22px;padding:3px 4px;border-radius:4px;background:#224451;text-align:center;cursor:pointer}.tile.sign{background:#553a3a;color:#ffd2c9}.tile.space{background:#342f25;color:var(--amber)}.bar{height:22px;background:var(--sea);margin:7px 0;border-radius:4px;color:#081d22;padding-left:6px;min-width:4px}.textview{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.7 Georgia,serif}.textview mark{background:var(--amber);color:#17120a;border-radius:3px}.callout{border-left:3px solid var(--amber);padding:8px 10px;background:#192a34}.source{font-size:14px;color:var(--muted)}.actions{min-height:72px;padding:8px 18px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions .spacer{flex:1}.primary{background:var(--amber);color:#1c1608;font-weight:700;border-color:var(--amber)}.danger{color:#ffd0c8}.answer{width:100%;padding:8px;background:#0b1a25;border-radius:8px;color:var(--sea)}.maplist{display:grid;gap:6px}.maplist button{text-align:left}.gloss{font-size:14px;color:var(--muted)}.hidden{display:none!important}.small{font-size:14px}.prediction input{width:100%;padding:9px;border-radius:7px;background:#081923;border:1px solid var(--line);color:var(--ink)}
+.source,.gloss,.small{font-size:15px}.term{background:none;color:inherit;border:0;border-bottom:1px dotted var(--sea);border-radius:0;padding:0;min-height:0}.plane canvas{display:block;width:100%;height:100%;min-height:240px;touch-action:pan-y}.sceneTools{display:flex;flex-wrap:wrap;gap:4px}.sceneTools button{font-size:15px}.sceneCaption{color:var(--muted)}.legend{font-size:14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px 0 7px}.legend .amber{background:var(--amber)}.legend .coral{background:var(--coral)}.legend .sea{background:var(--sea)}.legend .violet{background:var(--violet)}.detour{padding:8px;border-left:2px solid var(--violet)}.options{position:relative}.options summary{cursor:pointer;color:var(--sea)}.options button{display:block;width:100%;margin-top:5px}.export{width:100%;min-height:140px;background:#081923;color:var(--ink);border:1px solid var(--line);padding:8px}.textview{max-height:40vh;overflow:auto}.sentence{display:block;background:#224451;margin:6px 0;padding:8px;border-radius:4px}.tile{overflow-wrap:anywhere;max-width:100%}.answer{margin:.5em 0;overflow-wrap:anywhere}.prediction input{max-width:100%}body:not(.started) header button,body:not(.started) header .options{display:none}body:not(.returning) .welcome #sample{display:none}
+@media(max-width:850px){body{overflow:auto}.app{min-height:100dvh;padding-bottom:72px}.layout{height:auto;min-height:0;grid-template-columns:minmax(0,1fr);padding:8px}.panel{max-height:none;width:100%;min-width:0}.scene{min-height:340px}.welcome{grid-template-columns:1fr;margin:0;padding:16px}.welcome textarea{height:190px}header{flex-wrap:wrap;height:auto;padding:8px;gap:6px}header strong{width:100%}.progress{flex-wrap:wrap;padding:8px}.actions{position:fixed;left:0;right:0;bottom:0;background:var(--bg);z-index:5;min-height:64px;padding:8px;flex-wrap:wrap;border-top:1px solid var(--line)}.actions #turn{order:3;flex:1 0 100%}.actions .spacer{display:none}.sceneTools{min-width:0}.sceneTools button{padding:.35rem .45rem;font-size:14px}.textview{max-height:38vh}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+#notes{position:fixed;top:64px;right:12px;bottom:12px;width:min(360px,calc(100vw - 24px));z-index:20;background:var(--panel);border:1px solid var(--amber);border-radius:12px;padding:12px;display:none;flex-direction:column;gap:8px;box-shadow:0 8px 30px #000a}#notes.open{display:flex}#notes h2{margin:0;font-size:19px;display:flex;justify-content:space-between;align-items:center}#notes textarea{width:100%;min-height:90px;resize:vertical;background:#081923;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}#notes .ctx{font-size:13px;color:var(--muted)}#notes .row{display:flex;gap:6px;flex-wrap:wrap}#notes ol{margin:0;padding:0;list-style:none;overflow:auto;flex:1;min-height:0}#notes li{border-top:1px solid var(--line);padding:7px 0;font-size:15px;overflow-wrap:anywhere}#notes li small{display:block;color:var(--muted)}#notes li button{min-height:28px;padding:1px 8px;font-size:13px;margin-top:3px}.welcome{display:block;max-width:760px;margin:4vh auto;padding:20px}.welcome h1{font-size:34px;margin:.2em 0}.welcome .sr{position:absolute;left:-9999px}.welcome textarea{height:26vh;min-height:150px}.welcome{margin:2vh auto}.wrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;flex-wrap:wrap}.filebtn{cursor:pointer;color:var(--sea);text-decoration:underline}.filebtn input{position:absolute;opacity:0;width:1px;height:1px}.filebtn:focus-within{outline:3px solid var(--sea)}.wsamples{font-size:16px!important}.wsamples button{margin:3px 6px 3px 0;min-height:34px;padding:.3rem .6rem}.big{font-size:19px;padding:.7rem 1.4rem;margin-top:6px}.big:disabled{opacity:.45;cursor:not-allowed}.welcome p{font-size:18px}</style><style>@font-face{font-family:Gara;font-weight:700;font-style:normal;src:url(assets/a4d57f3d24f55183.woff)}@font-face{font-family:Gara;font-weight:700;font-style:italic;src:url(assets/2bbeadf4e44beaa8.woff)}@font-face{font-family:DM;font-weight:400;font-style:normal;src:url(assets/63c7bc42ef5d0298.woff)}
+:root{--unused-room:none;--unused-poses:none;--unused-motion:none;--inkpots:url(assets/9af4280570d7630e.webp)}
+:root{--gold:#edbd79;--milk:#f3e7d0;--ink:#f2e7d5;--bg:#0b1118;--panel:#111d25;--panel2:#1d2b32;--line:#455156;--sea:#f2c989;--amber:#eab268;--muted:#c0bdb4}
+body{font-family:DM,Arial,sans-serif}
+body.acting> :is(header,main,aside,.welcome),body:not(.acting) #theatre,[hidden]{display:none!important}
+#theatre{position:relative;isolation:isolate;min-height:100svh;color:var(--milk);background:#080f17;--side:7vw;--bar:clamp(72px,11svh,115px)}
+#set{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#room,#actor{position:absolute;width:max(100vw,177.78svh);height:max(56.25vw,100svh);top:50%;left:66%;transform:translate(-66%,-50%);background:var(--room) center/100% 100% no-repeat}
+#actor{background-image:var(--poses);background-size:200% 200%;opacity:0}
+#set:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#050c15aa,transparent 58%),linear-gradient(0deg,#060a11c9,transparent 22%)}
+#theatre button,#theatre label{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:0;color:inherit;font:inherit;cursor:pointer;background:transparent;border:0;border-radius:0;padding:0;transition:.18s}
+#theatre button:hover,#theatre label:hover{color:#ffcb83}
+#theatre :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#theatre i{display:inline-flex;align-items:center;justify-content:center}
+#theatre svg{width:21px;height:21px}
+#props,.tools,.flext,.foot,.stat{display:flex;align-items:center;justify-content:space-between}
+#props{height:var(--bar);padding:0 4vw}
+#theatre .brand{font:700 26px Gara,Georgia;gap:11px}
+.brand i{color:var(--gold)}#theatre .brand svg{width:34px;height:38px}
+.tools{gap:12px}
+#theatre .tools button{background:#090f1680;border:1px solid #e4cfaa61;border-radius:50%;height:42px;width:42px}
+#theatre .tools button:hover{border-color:var(--gold);background:#191915}
+#play{margin-left:var(--side);width:min(40vw,670px);min-height:calc(100svh - var(--bar));display:flex;align-items:center;padding:1.6vh 0 6vh}
+#foyer,#lesson{width:100%;min-width:0}
+#theatre h1,#theatre h2{margin:0 0 .4em;font:700 clamp(46px,4.87vw,84px)/1.02 Gara,Georgia;letter-spacing:-.043em;text-shadow:0 2px 20px #0007}
+#theatre h1 em{color:var(--gold);font-weight:700}
+.leaf{position:relative;background:linear-gradient(112deg,#ceb38b80,transparent 54%,#b588542f),#f1dfbd;color:#39291f;box-shadow:inset 0 0 35px #84622f52;clip-path:polygon(0 1%,8% 0,14% .65%,21% .12%,35% .7%,45% 0,66% .7%,75% 0,96% .8%,100% .1%,99.7% 15%,100% 52%,99.6% 82%,100% 99.5%,94% 99%,77% 100%,69% 99.2%,61% 99.9%,49% 99.2%,36% 100%,23% 99.3%,18% 100%,10% 99%,0 99.8%,.3% 82%,0 55%,.4% 19%);padding:18px 23px 12px}
+.leaf:before,.bloody:before{content:'';position:absolute;inset:0;opacity:.19;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.57' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23t)' opacity='1' d='M0 0h160v160H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.leaf textarea{display:block;width:100%;background:repeating-linear-gradient(transparent 0 29px,#7b522c40 29px 30px);height:clamp(120px,20svh,245px);padding:0 3px;border:0;outline:none!important;color:#30271e;resize:none;font:19px/30px Georgia,serif;scrollbar-color:#78633e transparent}
+.leaf textarea::placeholder{font-style:italic;color:#73634e}
+.leaf:focus-within{box-shadow:inset 0 0 0 4px #b58b51,inset 0 0 32px #84622f63}
+.flext{margin-top:12px;font-size:14px;gap:14px}
+#theatre .flext label,#theatre .flext button{gap:5px;font-weight:bold;color:#57422c;min-height:28px}
+#theatre .flext label:hover,#theatre .flext button:hover{color:#900f12}
+.flext input{position:absolute;opacity:0;width:1px;height:1px}
+.flext small{margin-left:auto;font-size:14px}
+#theatre .flext svg{width:17px}
+.divider,.over,#speech b{font:bold 12px DM,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:#d9b786}
+.divider{display:flex;align-items:center;gap:15px;margin:clamp(17px,3.3vh,39px) 0 15px}
+.divider:before,.divider:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#b68d578f)}
+.divider:after{transform:rotate(180deg)}
+#jars{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -1% clamp(18px,3.3vh,38px)}
+#theatre #jars button{flex-direction:column;gap:7px;font:700 clamp(16px,1.42vw,23px) Gara,Georgia}
+#jars i{height:clamp(62px,10.2vh,115px);aspect-ratio:0.75;background-image:var(--inkpots);background-repeat:no-repeat;background-size:400% 100%;background-position:var(--x) center;transition:.22s;filter:drop-shadow(1px 5px 5px #0009)}
+#jars button:hover i,#jars button[aria-pressed=true] i{transform:translateY(-5px) rotate(-4deg);filter:drop-shadow(0 0 10px #fbb45683) brightness(1.25)}
+#theatre #jars button[aria-pressed=true]{color:var(--gold)}
+#theatre .bloody{position:relative;width:100%;background:linear-gradient(105deg,#671c1a,#9b3024 48%,#74201b);min-height:clamp(55px,7.3vh,73px);color:#fff1d2;border:1px solid #bb7550;font:700 clamp(22px,1.94vw,31px) Gara,Georgia;letter-spacing:.007em;box-shadow:inset 0 0 15px #400907bc,0 6px 21px #0004;gap:14px;padding:8px 14px}
+#theatre .bloody:after{content:'';position:absolute;inset:4px;border:1px solid #f1b06869}
+#theatre .bloody:hover{filter:brightness(1.2);transform:translateY(-2px)}
+#theatre .bloody svg{width:24px;height:24px}
+#speech{position:fixed;left:54%;right:5%;bottom:6%;text-align:center;text-shadow:0 1px 5px #000,0 0 18px #000}
+#speech b{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin-bottom:7px}
+#speech b:before,#speech b:after{content:'';width:38px;background:#d3a56280;height:1px}
+#line{font:italic 700 clamp(20px,1.85vw,31px)/1.1 Gara,Georgia;text-wrap:balance;max-width:23em;margin:auto}
+#warn,#continue{font-size:14px;color:#ffd69c;text-align:center}
+#warn:not(:empty),#continue:not(:empty){padding-top:12px}
+#theatre #continue button,#theatre .link{text-decoration:underline;text-underline-offset:4px;color:#e3c18f}
+#air{position:absolute;inset:0}
+#air span{position:absolute;background:#fddea3;box-shadow:0 0 4px #ffcf84;border-radius:50%;animation:drift 9s infinite linear}
+@keyframes drift{0%{opacity:0;transform:translate(0,40px)}48%{opacity:.55}100%{opacity:0;transform:translate(35px,-80px)}}
+#modal{width:min(92vw,510px);background:#101b23;color:var(--milk);padding:34px;border:1px solid #977042}
+#modal::backdrop{background:#04080dcc}
+#theatre .dismiss{position:absolute;right:13px;top:3px;font-size:31px}
+#theatre h2{font-size:clamp(36px,3.7vw,65px)}
+#theatre #modal h2{font-size:38px}
+.over{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+#theatre .over button{letter-spacing:.13em;text-transform:uppercase;gap:6px}
+#theatre .over svg{width:17px}
+#lesson p{margin:0 0 15px;text-wrap:pretty}
+#lesson .leaf{margin:18px 0;font:18px/1.56 Georgia,serif;overflow-wrap:anywhere;max-height:28vh;overflow:auto;padding:20px;scrollbar-color:#7f6543 transparent;white-space:pre-wrap}
+#lesson .leaf strong{color:#821c16}
+#lesson .leaf p{margin:5px 0}
+#lesson .bits{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;max-height:26vh;overflow:auto;margin:15px 0;padding:6px 3px}
+#theatre .bits button{position:relative;background:#e8d3ad;color:#35271b;font:18px Georgia;padding:6px 9px;min-width:32px;overflow-wrap:anywhere;max-width:100%;border-radius:1px;box-shadow:inset 0 0 9px #70431a42;animation:drop .38s backwards;animation-delay:calc(var(--n) * 13ms)}
+#theatre .bits button:hover,#theatre .bits button.on{background:#ffbf69;color:#4e140e}
+@keyframes drop{from{transform:translate(24px,-18px) rotate(6deg);opacity:0}}
+#theatre .choice,#theatre .foot button,#theatre #info .choice,#theatre .row select{font:16px DM,sans-serif;display:flex;align-items:center;justify-content:center;min-height:43px;gap:9px;color:var(--milk);background:#142029e0;border:1px solid #b0926080;padding:8px 12px;border-radius:3px;overflow-wrap:anywhere}
+#theatre .choice:hover,#theatre button.choice.on,#theatre .foot button:hover{border-color:var(--gold);color:var(--gold);background:#35271f}
+#theatre #info .choice{justify-content:flex-start;width:100%;margin-bottom:6px}
+#theatre .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#theatre .row>*{flex:1}
+#theatre .foot{margin-top:17px;gap:10px}
+#theatre .foot button,#theatre .over button{font-size:14px;color:#e5c595;border:none;background:none;padding:0}
+#theatre .tip{color:#e8c38b;min-height:24px;font-size:15px;margin:12px 0;overflow-wrap:anywhere}
+#theatre button.correct{border-color:#a1c88e;color:#b8e3b2}
+#theatre button.wrong{border-color:#d97d6a;color:#ffab9c}
+#theatre .leaf .stat{font:17px DM;gap:15px;margin:7px 0;position:relative;isolation:isolate}
+.stat i{position:absolute;background:#be634a42;left:0;bottom:0;top:0;z-index:-1}
+.stat b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.stat strong{white-space:nowrap}
+#theatre .row input{border:1px solid #b69a70;background:#111b23;padding:8px 12px;color:#fff;min-width:100px;border-radius:3px}
+#theatre .row select{appearance:none;padding-right:25px;background:linear-gradient(45deg,transparent 50%,#efc788 50%) calc(100% - 15px) center / 5px 5px no-repeat,linear-gradient(135deg,#efc788 50%,transparent 50%) calc(100% - 10px) center / 5px 5px no-repeat,#131e28}
+#theatre :disabled{opacity:.5;cursor:default}
+#theatre.busy #play{pointer-events:none}
+#theatre.busy #lesson .leaf{filter:brightness(.85)}
+.shred{position:fixed;left:66%;top:70%;color:#480e0a;background:#efd299;box-shadow:1px 5px 12px #0008;font:700 23px Gara;padding:0 6px;pointer-events:none;animation:shred .85s both ease-out}
+@keyframes shred{0%{opacity:0}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+#theatre.still *{animation:none!important;transition:none!important}
+#theatre.still #air{display:none}
+body:not(.acting){background:linear-gradient(#071019ab,#060c13da),var(--room) center/cover fixed}
+body:not(.acting) header{flex-wrap:wrap;height:auto;gap:8px;background:#0a1018c9}
+header strong,.panel h2,#notes h2{font:700 24px Gara,serif;color:#f6d69d}
+.panel{background:#0d1921ed;border-radius:3px}
+.panel h3{color:#e5bc7b;font-size:17px;margin:17px 0 4px}
+.panel h2{font-size:26px}
+.panel button,.app button,header button{border-radius:3px}
+.panel .tile,.panel .sentence{background:#ebd6ae;color:#261c15}
+.panel .plane{background:#080e1596;border:1px solid #67553f70}
+.panel .tile.sign{background:#71332b;color:#fff}
+.panel .callout{background:#18252b}
+header .options[open]{background:#121c24;padding:8px}
+#labOut{display:inline-flex!important;color:#f3c68a}
+@media(min-aspect-ratio:2/1){#room,#actor{top:48%;transform:translate(-66%,-54%)}#speech{bottom:3%}}
+@media(max-aspect-ratio:7/5) and (min-width:801px){#room,#actor{width:134vw;height:75.375vw;left:74%}#set{background:#080f17}#set:after{background:linear-gradient(90deg,#06101a 0%,#06101abc 40%,transparent 68%),linear-gradient(0deg,#070e16 3%,transparent 26%,transparent 76%,#070e16 97%)}#play{width:46vw;margin-left:5vw}#speech{left:53%;bottom:10%}}
+@media(max-width:800px){#theatre{--bar:60px;--side:5vw;display:flex;flex-direction:column}#props{order:0;z-index:1;padding:0 5vw;background:linear-gradient(#070e16bf,transparent)}#theatre .brand{font-size:21px;gap:5px}#theatre .brand svg{width:25px}.tools{gap:7px}#theatre .tools button{width:33px;height:33px}#theatre .tools svg{width:17px}#set{height:clamp(265px,66vw,425px);position:absolute}#room,#actor{width:clamp(490px,133vw,800px);height:clamp(276px,74.81vw,450px);left:69%;top:55%}#set:after{background:linear-gradient(0deg,#080f17,transparent 22%)}#speech{position:relative;order:1;left:0;bottom:auto;width:42%;margin:0 0 0 4%;min-height:calc(clamp(265px,66vw,425px) - 65px);display:flex;flex-direction:column;justify-content:center;text-align:left}#speech b{font-size:10px;justify-content:flex-start;letter-spacing:.11em}#speech b:before,#speech b:after{display:none}#line{font-size:clamp(18px,4.7vw,25px);margin:0}#play{order:2;width:90vw;min-height:auto;padding:6px 0 26px;align-items:start}#theatre h1{font-size:clamp(35px,10.7vw,65px)}.leaf{padding:10px 15px}.leaf textarea{height:120px;font-size:17px}.flext{margin-top:3px}.divider{margin:18px 0 10px;font-size:11px}#jars i{height:62px}#theatre #jars button{font-size:16px}#theatre .bloody{min-height:53px}#jars{margin:0 -1% 17px}#lesson .leaf,#lesson .bits{max-height:235px}.shred{top:205px}}
+@media(max-width:390px){#theatre #jars button{font-size:14px}#theatre .brand{font-size:19px}#theatre .over button{font-size:12px}.flext,.flext small{font-size:12px}}
+@media(max-width:1050px){body:not(.acting) .layout{display:flex;flex-direction:column;height:auto}.app .scene{min-height:400px}.actions{position:sticky;bottom:0;background:#0a121a}.panel{overflow:visible}.scene .plane{max-height:60vh}.panel .sceneTitle{flex-wrap:wrap}}
+.relief{perspective:850px;display:grid;align-content:center;min-height:100%;padding:12px;touch-action:pan-y}
+.scene:has(#orbit[aria-pressed=true]) .relief{touch-action:none;cursor:grab}
+.board{transform:rotateX(19deg) rotateY(-11deg);transform-style:preserve-3d;display:grid;gap:6px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.board button{padding:3px;min-height:32px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:-1px 5px #745d40,-2px 6px #352e23,0 11px 12px #0007;font:bold 16px Georgia;background:#edc37f;color:#151c20;border:none}
+.board button:hover{transform:translateZ(10px);filter:brightness(1.2)}
+#lesson .row button:disabled{opacity:.82}
+#actor{background-size:200.4% 200.6%}
+#theatre.busy .row,#theatre.busy .bloody{opacity:.74}
+@media(max-width:800px){#lesson .foot button{font-size:13px}}
+.legend i.sea{background:#52c7cc}.legend i.amber{background:#f2b441}
+</style><style>:root{--unused-faces:none;--unused-whitecut:none;}#theatre .measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px;margin:12px 0}
+#theatre .measure{background:#101a23d9;border:1px solid #b092605e;padding:10px 8px;display:grid;gap:6px;min-width:0}
+.measure small{font-size:12px;color:#cdb48a}
+.measure b{font:700 clamp(21px,2.1vw,31px)/1 Gara,Georgia;color:#f6dbac;overflow-wrap:anywhere}
+#lesson .compact{padding:10px 14px;max-height:28vh}
+#lesson .kwic{font:14px/1.5 DM,sans-serif;white-space:normal;padding:11px 8px}
+.kwic div{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #987b503b}
+.kwic span:first-child{text-align:right}
+.kwic mark{background:#811713;color:#fff4d5;padding:3px 4px;max-width:16ch;overflow-wrap:anywhere;font-weight:bold}
+#lesson .reference table{width:100%;font:13px/1.45 DM,sans-serif;border-collapse:collapse;white-space:normal;color:inherit}
+#lesson .reference th,#lesson .reference td{padding:6px 3px;text-align:right;border-bottom:1px solid #906e453b}
+#lesson .reference th:first-child,#lesson .reference td:first-child{text-align:left;overflow-wrap:anywhere}
+#lesson .paperbit{font:17px Georgia;background:#efd299;padding:5px 8px;color:#382619;box-shadow:inset 0 0 7px #805a42}
+#lesson .bits button.on{background:#d48549!important;color:#36160e!important;box-shadow:inset 0 0 0 1px #813318}
+#theatre #modal{max-height:88svh;overflow:auto}
+#theatre.busy #play{cursor:wait}
+#lesson .why{border-left:2px solid #9a412b;padding:6px 0 6px 12px;color:#e5c597;font-size:15px;line-height:1.55;margin-bottom:12px}
+#theatre #air span{animation-duration:18s!important;opacity:.24}
+@media(min-width:801px){#theatre #lesson{padding-bottom:18px}}
+@media(max-width:800px){#lesson .compact{max-height:245px}#lesson .reference table{font-size:12px}}</style><style>:root{--room:url(assets/a2696cd77024e000.webp);--prep:url(assets/ee72911dc258ee71.webp);--whitecut:url(assets/ee8e1650135e017f.webp);--reaction:url(assets/6b4b116fddbf0695.webp);--extract:url(assets/ad74285400abaa0a.webp);--press:url(assets/2e5ca02ea486c88b.webp);--tear:url(assets/9eb7ad7e3be4f981.webp);--jar:url(assets/a689ed30651b6afe.webp);--stitch:url(assets/6ea9506e76651b6f.webp);--extraArt:url(assets/3c452c5a55b74f4a.webp);}#theatre .tools button.on{border-color:var(--gold);color:var(--gold)}#voicePanel label{display:block;color:#e3c18f;margin-top:12px}#voicePanel select{width:100%;min-width:0}#voiceStatus{font-size:14px;color:#dfc798}@media(max-width:480px){#theatre .tools button{width:29px;height:29px}#theatre .tools{gap:4px}#theatre .brand{font-size:19px}}</style><style id="mobile-stage-layout">
+/* Mobile: the illustrated set stays on stage as the exercise scrolls. */
+@media (max-width: 800px) {
+  body.acting { height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+  #theatre {
+    --bar: 50px;
+    --scene: clamp(180px, 32vh, 285px);
+    --scene: clamp(180px, 32dvh, 285px);
+    height: 100vh; height: 100dvh; min-height: 0;
+    overflow: hidden;
+  }
+  #props { flex: 0 0 var(--bar); background: #080f17; }
+  #set { inset: var(--bar) 0 auto; height: var(--scene); }
+  #room,#actor {
+    width: max(126vw, calc(var(--scene) * 1.77778));
+    height: max(70.875vw, var(--scene));
+    left: 69%; top: 50%;
+    transform: translate(-66%, -54%);
+  }
+  #set:after {
+    background: linear-gradient(90deg, #080f17d9, #080f175c 39%, transparent 62%),
+      linear-gradient(0deg,#080f17,transparent 11%);
+  }
+  #speech {
+    flex: 0 0 var(--scene); min-height: 0; height: var(--scene);
+    width: 43%; margin-left: 4%;
+    padding: 8px 0;
+  }
+  #line { font-size: clamp(16px, 4.5vw, 22px); line-height: 1.12; }
+  #play {
+    order: 2; flex: 1 1 0; width: 100%; min-height: 0; height: auto;
+    margin: 0; padding: 10px 5vw max(24px, env(safe-area-inset-bottom));
+    display: block; overflow-y: auto; overflow-x: hidden;
+    overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; scrollbar-color: #655540 #101a23; scrollbar-width: thin;
+  }
+  #theatre #lesson .leaf, #theatre #lesson .bits { max-height: 185px; }
+  #theatre #modal { max-height: 85dvh; }
+}
+@media (max-width: 1000px) and (max-height: 550px) and (orientation: landscape) {
+  body.acting { height: 100vh; height: 100dvh; overflow: hidden; }
+  #theatre {
+    --bar: 46px; height: 100vh; height: 100dvh; min-height: 0;
+    display: grid; grid-template-columns: 52% 48%; grid-template-rows: var(--bar) minmax(0,1fr);
+    overflow: hidden;
+  }
+  #props { grid-row: 1; grid-column: 1/-1; height: var(--bar); padding: 0 3vw; background: #080f17; }
+  #theatre .brand { font-size: 20px; } #theatre .tools button { width: 32px; height: 32px; }
+  #set { position: absolute; inset: var(--bar) 0 0 52%; height: auto; }
+  #room,#actor { width: max(85vw, 145vh); height: max(47.8125vw, 81.5625vh); left: 52%; top: 39%; transform: translate(-74%, -54%); }
+  #set:after { background: linear-gradient(0deg,#080f17f5,transparent 38%); }
+  #speech { grid-row: 2; grid-column: 2; position: relative; inset: auto; align-self: end; width: auto; height: auto; min-height: 0; margin: 0 5% 10px; text-align:center; }
+  #speech b { justify-content:center; font-size: 10px; margin-bottom: 4px; }
+  #speech b:before,#speech b:after { display:none; }
+  #line { font-size: clamp(16px, 2.4vw, 22px); }
+  #play { grid-row: 2; grid-column: 1; width: auto; min-width: 0; height: auto; min-height: 0; margin: 0; padding: 6px 4vw 24px; display: block; overflow: auto; overscroll-behavior: contain; background: #080f17; scrollbar-color: #655540 #101a23; scrollbar-width: thin; }
+  #theatre h1 { font-size: clamp(35px, 5vw, 55px); }
+  #theatre h2 { font-size: clamp(28px, 4vw, 40px); }
+  #theatre #lesson .leaf, #theatre #lesson .bits { max-height: 150px; }
+}
+</style>
+<style id="concordance-lesson">
+#lesson .kwQuestion{margin:0 0 12px;line-height:1.45}
+.kwQuestion b{display:block;color:#e3ba82;font-size:13px;font-weight:600;margin-bottom:4px;letter-spacing:.03em}
+#lesson .kwFrequency{display:flex;flex-direction:column;gap:6px;max-height:none;white-space:normal;margin:12px 0;padding:16px 20px}
+.kwFrequency>span{font-size:15px;color:#614b34}
+.kwFrequency>strong{font-size:31px;display:flex;align-items:center;justify-content:space-between;color:#322518!important}
+.kwFrequency>strong b{color:#8f2d22}
+#lesson .kwNote{font-size:13px;color:#c0ae97;margin:12px 0}
+.kwProgress{display:flex;justify-content:space-between;gap:8px;color:#e3ba82;font-size:13px;font-weight:600}
+.kwTrack{height:4px;background:#523d2e;border-radius:4px;overflow:hidden;margin:5px 0 10px}.kwTrack i{display:block!important;height:100%;background:#c9a463;transition:width .25s ease}
+#lesson .kwFocus{padding:16px 18px;font-size:clamp(18px,2.1vw,25px);line-height:1.45;max-height:none;white-space:normal;margin:10px 0;min-height:72px}
+.kwFocus mark,.kwReview mark{color:#20170d;background:#eab164;border-radius:2px;padding:1px 3px;font-weight:bold}
+.kwChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 10px}
+#theatre .kwChoices button{font-size:14px;min-height:42px}
+#lesson .kwQuestion2{margin-bottom:5px;font-weight:600}
+#lesson .kwHelp{margin:15px 0;color:#ceb99b;font-size:14px}
+.kwHelp summary{cursor:pointer;color:#e5c595;text-decoration:underline;text-underline-offset:3px}
+#lesson .kwHelp p{margin:9px 0}
+#lesson .kwSummary{margin:12px 0;white-space:normal;max-height:none;padding:14px 18px;font:16px DM,sans-serif}
+.kwSummary>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #8e744b66;padding:6px 0}
+.kwSummary>div:last-child{border-bottom:0}
+.kwReview>div{border-bottom:1px solid #b092605e;padding:5px 0}
+#lesson .kwReview p{margin:6px 0 0;color:#e8d3ad}
+.kwReview small{color:#d9b786}
+#theatre .kwLabel{display:block;text-align:left;justify-content:start;font-size:14px;color:#d9b786;cursor:auto}
+#lesson .kwHelp+button.bloody{margin-top:7px}
+@media(max-width:800px){#lesson .kwFocus{font-size:20px;max-height:none;padding:13px 15px}.kwQuestion b{font-size:12px}#lesson .kwSummary{max-height:none}.kwChoices{gap:6px}#theatre .kwChoices button{padding:7px 8px;line-height:1.25}}
+</style>
+</head><body class="acting"><div id="theatre">
+<div id="set"><div id="room"></div><div id="actor"></div><div id="air"></div></div>
+<nav id="props">
+<button class="brand" data-do="home"><i data-icon="pen"></i> Taller de Textos</button>
+<div class="tools">
+<button data-do="volume" title="Activar sonido" aria-label="Activar sonido"><i data-icon="mute"></i></button>
+<button data-do="voiceSettings" title="Probar voz del profesor" aria-label="Voz del profesor" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V7a1 1 0 0 1 1-1h12a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-4l-5 4v-4H7a3 3 0 0 1-3-3v-3Z"/><path d="M8 11h8"/></svg></button><button data-do="help" title="Cómo jugar" aria-label="Cómo jugar"><i data-icon="help"></i></button>
+<button data-do="screen" title="Pantalla completa" aria-label="Pantalla completa"><i data-icon="screen"></i></button>
+</div></nav>
+<div id="play">
+<section id="foyer">
+<h1>Entrégame <em>tu texto</em></h1>
+<div class="leaf"><textarea spellcheck="false" id="manuscript" placeholder="Escribe o pega aquí tu texto…" aria-label="Texto para diseccionar"></textarea>
+<div class="flext"><label><i data-icon="clip"></i> Cargar .txt<input id="importer" type="file" accept=".txt,text/plain"></label><button data-do="empty" hidden>Borrar</button><small id="meter">0 caracteres</small></div></div>
+<div class="divider">O elige una muestra</div>
+<div id="jars"></div>
+<button class="bloody" data-do="begin"><i data-icon="scissors"></i>Empezar la disección</button>
+<div id="warn" role="status"></div><div id="continue"></div>
+</section>
+<section id="lesson" hidden></section>
+</div>
+<div id="speech"><b>Profesor Inciso</b><div id="line" aria-live="polite"></div></div>
+<dialog id="modal"><button data-do="dismiss" aria-label="Cerrar" class="dismiss">×</button><div id="info"></div></dialog>
+</div>
+
+<header><strong>Taller de Textos</strong><button id="myText">Mi texto ▾</button><button id="mapBtn">Mapa</button><button id="glossBtn">Glosario</button><button id="askBtn">? Preguntar</button><button id="noteBtn" aria-expanded="false">📝 Apuntar</button><details class="options"><summary>Opciones</summary><button id="restartStep">Empezar de nuevo este paso</button><button id="reduce" aria-pressed="false">Reducir movimiento: no</button></details></header>
+<section class="welcome" id="welcome"><div class="wbox"><h1>¿Con qué texto quieres trabajar?</h1><p>Pega aquí un texto tuyo: un párrafo basta. Puede ser un artículo, una carta, un capítulo, tus propios apuntes. Todo lo que aprendas aquí lo verás sobre <strong>ese</strong> texto. No sale de tu navegador.</p><label for="inputText" class="sr">Tu texto</label><textarea id="inputText" placeholder="Pega o escribe aquí tu texto…"></textarea><div class="wrow"><label class="filebtn">Subir un archivo .txt<input id="file" type="file" accept=".txt,text/plain" aria-label="Cargar archivo de texto"></label><span class="muted" id="wcount">0 caracteres</span></div><p class="muted wsamples">¿Aún no tienes uno a mano? Prueba con una muestra: <button data-muestra="A">Volcanes</button><button data-muestra="R">Noticia local</button><button data-muestra="N">Tecnología y neologismos</button><button data-muestra="L">Quijote</button><button id="sample" style="display:none">Usar muestra</button></p><button class="primary big" id="start" disabled>Trabajar con este texto ➜</button><div id="resumeBox"></div><p id="loadNotice" aria-live="polite"></p></div></section>
+<aside id="notes" aria-label="Mis apuntes"><h2>Mis apuntes <button id="noteClose" aria-label="Cerrar apuntes">✕</button></h2><div class="ctx" id="noteCtx"></div><textarea id="noteText" placeholder="Algo que ves, que no entiendes o que quieres cambiar… (Ctrl+Enter para guardar)"></textarea><div class="row"><button class="primary" id="noteSave">Guardar apunte</button><button id="noteCopy">Copiar todos</button><button id="noteClear">Vaciar</button></div><div class="ctx" id="noteMsg" aria-live="polite"></div><ol id="noteList"></ol></aside>
+<main class="app" id="app"><div class="progress"><span id="stepCount"></span><strong id="hook"></strong></div><div class="layout"><section class="panel" id="guide" aria-live="polite"></section><section class="panel scene"><div class="sceneTitle"><h2>Escenario</h2><div class="sceneTools"><button id="mode3d">Vista 3D</button><button id="mode2d">Vista plana</button><button id="orbit" aria-pressed="false">Girar libre: no</button></div></div><div class="plane" id="sceneBody"></div><div class="source" id="sceneCaption">El texto como material: caracteres, cortes y repeticiones.</div></section><section class="panel"><h2>Lupa / datos</h2><div id="lens"></div><hr><h2>Tu texto</h2><div class="textview" id="textView"></div></section></div><div class="actions"><button id="back">◀ Atrás</button><button id="mapBottom">Mapa</button><span class="spacer"></span><div id="turn"></div><button class="primary" id="next">Siguiente ➜</button></div></main>
+<script src="assets/three.min.js"></script>
+<script src="assets/game.js"></script></body><!--
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+The MIT License
+
+Copyright © 2010-2021 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--></html>
