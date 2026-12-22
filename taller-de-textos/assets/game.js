@@ -361,7 +361,7 @@ function kwGuideDraw(){
   html:'<p>Escribe una forma de tu propio texto y observa sus apariciones. No presupongas que es ambigua: busca evidencias de usos iguales o distintos.</p>'+
   '<label class="kwLabel" for="kwWord">Forma exacta (sin distinguir mayúsculas)</label>'+row(controlWord('kwWord',q,'Forma para buscar')+op('kwSearch','Extraer'))+
   (ex.searched?board([metric('Forma',esc(q)),metric('Apariciones',fmt(rows.length))])+row([2,5,10].map(v=>op('kwWindow','±'+v+' palabras',v,'choice '+(n===v?'on':''))).join(''))+
-  kwic(rows)+tip(rows.length?fmt(rows.length)+' concordancias en el manuscrito; se muestran las primeras '+Math.min(rows.length,15)+'. Cambiar la ventana no cambia el recuento.':'La forma no aparece con esta segmentación. Prueba otra forma. Una ausencia en esta muestra no implica ausencia en la lengua.')+
+  kwic(rows)+tip(rows.length?(rows.length===1?'Una concordancia en el manuscrito.':fmt(rows.length)+' concordancias en el manuscrito; se muestran las primeras '+Math.min(rows.length,15)+'.')+' Cambiar la ventana no cambia el recuento.':'La forma no aparece con esta segmentación. Prueba otra forma. Una ausencia en esta muestra no implica ausencia en la lengua.')+
   '<p>Compara los contextos: ¿hay pistas de usos distintos? Para estimar cuántas apariciones corresponden a un sentido habría que anotarlas con criterios explícitos.</p>':'')+
   row(op('kwResults','Volver al resultado del ejemplo'))
  }
